@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pharmacy Inventory System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #087e8b;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background: #087e8b;
+            color: white;
+            border: none;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #087e8b;
+            color: white;
+        }
+
+        .Expired { color: red; }
+        .Expiring-Soon { color: orange; }
+        .Good { color: green; }
+    </style>
+</head>
+
+<body>
+
+<h1>Pharmacy Inventory & Drug-Expiry Alert System</h1>
+
+<div class="container">
+
+<h2>Add Medicine</h2>
+
+<form action="/add" method="POST">
+
+<input name="name" placeholder="Medicine Name" required>
+
+<input name="batch" placeholder="Batch Number" required>
+
+<input type="number" name="quantity"
+placeholder="Quantity" min="0" required>
+
+<input type="date" name="expiry" required>
+
+<button type="submit">Add Medicine</button>
+
+</form>
+
+<h2>Medicine Inventory</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Medicine</th>
+<th>Batch</th>
+<th>Quantity</th>
+<th>Expiry</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for m in medicines %}
+
+<tr>
+<td>{{m.id}}</td>
+<td>{{m.name}}</td>
+<td>{{m.batch}}</td>
+<td>{{m.quantity}}</td>
+<td>{{m.expiry}}</td>
+
+<td class="{{m.status|replace(' ', '-')}}">
+{{m.status}}
+</td>
+
+<td>
+<a href="/delete/{{m.id}}">Delete</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
